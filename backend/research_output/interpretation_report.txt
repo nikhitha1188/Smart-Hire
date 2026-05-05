@@ -1,0 +1,8 @@
+Smart Hire AI Interview — Result Interpretation
+==================================================
+
+Dataset size: 34 candidates
+MAE:          0.4089
+Pearson r:    0.9555
+
+Strong agreement between AI and human evaluation. Low prediction error — high accuracy.

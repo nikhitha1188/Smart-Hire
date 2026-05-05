@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 2%;
+    --foreground: 214 32% 91%;
+
+    --card: 222 47% 6%;
+    --card-foreground: 214 32% 91%;
+
+    --popover: 222 47% 6%;
+    --popover-foreground: 214 32% 91%;
+
+    --primary: 185 100% 50%;
+    --primary-foreground: 222 47% 2%;
+
+    --secondary: 268 100% 50%;
+    --secondary-foreground: 214 32% 91%;
+
+    --muted: 222 30% 12%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 268 100% 50%;
+    --accent-foreground: 214 32% 91%;
+
+    --destructive: 340 100% 50%;
+    --destructive-foreground: 214 32% 91%;
+
+    --border: 215 30% 18%;
+    --input: 215 30% 15%;
+    --ring: 185 100% 50%;
+
+    --radius: 1.5rem;
+
+    /* Custom tokens */
+    --glow-cyan: 0 0 20px hsl(185 100% 50% / 0.4), 0 0 60px hsl(185 100% 50% / 0.1);
+    --glow-purple: 0 0 20px hsl(268 100% 50% / 0.4), 0 0 60px hsl(268 100% 50% / 0.1);
+    --glow-pink: 0 0 20px hsl(340 100% 50% / 0.4), 0 0 60px hsl(340 100% 50% / 0.1);
+    --glass-bg: hsl(222 47% 6% / 0.6);
+    --glass-border: hsl(215 30% 25% / 0.5);
+    --gradient-cyber: linear-gradient(135deg, hsl(185 100% 50% / 0.15), hsl(268 100% 50% / 0.15));
+
+    --sidebar-background: 222 47% 4%;
+    --sidebar-foreground: 214 32% 91%;
+    --sidebar-primary: 185 100% 50%;
+    --sidebar-primary-foreground: 222 47% 2%;
+    --sidebar-accent: 268 100% 50%;
+    --sidebar-accent-foreground: 214 32% 91%;
+    --sidebar-border: 215 30% 18%;
+    --sidebar-ring: 185 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background: hsl(222 47% 2%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+  }
+
+  .glow-border-cyan {
+    border: 1px solid hsl(185 100% 50% / 0.3);
+    box-shadow: var(--glow-cyan);
+  }
+
+  .glow-border-purple {
+    border: 1px solid hsl(268 100% 50% / 0.3);
+    box-shadow: var(--glow-purple);
+  }
+
+  .glow-border-pink {
+    border: 1px solid hsl(340 100% 50% / 0.3);
+    box-shadow: var(--glow-pink);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px hsl(185 100% 50% / 0.6), 0 0 40px hsl(185 100% 50% / 0.2);
+  }
+
+  .text-glow-purple {
+    text-shadow: 0 0 10px hsl(268 100% 50% / 0.6), 0 0 40px hsl(268 100% 50% / 0.2);
+  }
+
+  .scanline {
+    background: linear-gradient(
+      transparent 0%,
+      hsl(185 100% 50% / 0.03) 50%,
+      transparent 100%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+
+  .hud-corner {
+    position: relative;
+  }
+  .hud-corner::before,
+  .hud-corner::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: hsl(185 100% 50% / 0.6);
+  }
+  .hud-corner::before {
+    top: 0; left: 0;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+  .hud-corner::after {
+    bottom: 0; right: 0;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Particle canvas background */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  25% { transform: translateY(-20px) translateX(10px); }
+  50% { transform: translateY(-10px) translateX(-10px); }
+  75% { transform: translateY(-30px) translateX(5px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes scan-line {
+  0% { top: -5%; }
+  100% { top: 105%; }
+}
+
+@keyframes iris-open {
+  0% { clip-path: circle(0% at 50% 50%); opacity: 0; }
+  100% { clip-path: circle(100% at 50% 50%); opacity: 1; }
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-1px, -1px); }
+  80% { transform: translate(1px, 1px); }
+}
+
+@keyframes waveform {
+  0%, 100% { height: 8px; }
+  50% { height: 32px; }
+}

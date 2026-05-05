@@ -1,0 +1,9 @@
+Smart Hire AI Interview — Validation Metrics
+==================================================
+
+Number of valid records (N): 34
+Mean Absolute Error (MAE):   0.4089
+Pearson Correlation (r):      0.9555
+
+Interpretation:
+Strong agreement between AI and human evaluation. Low prediction error — high accuracy.

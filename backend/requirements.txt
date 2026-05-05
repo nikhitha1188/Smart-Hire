@@ -1,0 +1,17 @@
+fastapi[standard]>=0.115.0
+sqlalchemy>=2.0.35
+pymysql>=1.1.1
+cryptography>=43.0.1
+passlib[bcrypt]>=1.7.4
+python-jose[cryptography]>=3.3.0
+pydantic>=2.9.2
+python-multipart>=0.0.12
+PyMuPDF>=1.24.11
+google-generativeai>=0.8.0
+python-dotenv>=1.0.1
+opencv-python-headless>=4.10.0
+numpy>=2.1.1
+requests>=2.32.3
+matplotlib>=3.9.0
+pandas>=2.2.0
+scipy>=1.14.0
